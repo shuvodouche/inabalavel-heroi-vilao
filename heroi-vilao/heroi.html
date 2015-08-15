@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GUARDIÃO CELESTIAL - O protetor da luz contra as trevas">
+  <title>Guardião Celestial | Inabalável</title>
+  <link rel="stylesheet" href="heroi.css" />
+  <link rel="shortcut icon" href="img-heroi/trovao-azul.png" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <!-- Nova fonte para títulos -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Cursor Personalizado 3D -->
+  <div class="custom-cursor">
+    <div class="cursor-core"></div>
+    <div class="cursor-aura"></div>
+  </div>
+  
+  <!-- Tela de Carregamento Imersiva -->
+  <div class="loading-screen">
+    <div class="starry-background"></div>
+    <div class="loader-container">
+      <div class="quantum-loader">
+        <div class="quantum-dot"></div>
+        <div class="quantum-ring"></div>
+      </div>
+      <p class="loading-text">Inicializando sistemas celestiais...</p>
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+          <div class="progress-pulse"></div>
+        </div>
+        <span class="progress-percent">0%</span>
+      </div>
+      <div class="loading-hint">
+        <span>Dica: O Guardião Celestial obtém seus poderes diretamente das estrelas</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Efeito de Partículas Estelares -->
+  <div id="particles-js"></div>
+  
+  <!-- Menu de Navegação Holográfico -->
+  <nav class="main-nav">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <div class="logo-orb"></div>
+          <i class="fas fa-star"></i>
+        </div>
+        <span class="logo-text">INABALÁVEL</span>
+      </a>
+      <div class="nav-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#about" data-text="A Missão"><span class="nav-glow"></span>A Missão</a></li>
+        <li><a href="#character" data-text="O Herói"><span class="nav-glow"></span>O Herói</a></li>
+        <li><a href="#powers" data-text="Poderes"><span class="nav-glow"></span>Poderes</a></li>
+        <li><a href="#gallery" data-text="A Lenda"><span class="nav-glow"></span>A Lenda</a></li>
+        <li><a href="#trailer" data-text="Trailer"><span class="nav-glow"></span>Trailer</a></li>
+      </ul>
+    </div>
+    <div class="nav-aura"></div>
+  </nav>
+
+  <!-- Seção Hero com Vídeo de Fundo -->
+  <header class="hero" id="trailer">
+    <div class="hero-video">
+      <video autoplay muted loop playsinline>
+        <source src="video-heroi/cosmic-background.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-text" data-aos="fade-up" data-aos-delay="300">
+        <div class="title-container">
+          <h1 class="hero-title">
+            <span class="title-line">GUARDIÃO</span>
+            <span class="title-line">CELESTIAL</span>
+          </h1>
+          <div class="title-sparkle"></div>
+        </div>
+        <p class="hero-subtitle">Quando as trevas caírem, a luz se levantará</p>
+        <div class="hero-cta">
+          <button class="cta-button pulse">
+            <span class="btn-shine"></span>
+            <span class="btn-text">Assista ao Trailer</span>
+            <i class="fas fa-play"></i>
+          </button>
+        </div>
+      </div>
+      <div class="hero-character">
+        <img src="img-heroi/orion-3d.png" data-aos="fade-up" data-aos-delay="300" alt="Guardião Celestial" class="character-3d">
+        <div class="character-light"></div>
+      </div>
+    </div>
+    
+    <div class="scroll-down">
+      <div class="mouse">
+        <div class="wheel"></div>
+      </div>
+      <span>Desça para a jornada</span>
+      <div class="scroll-line"></div>
+    </div>
+  </header>
+
+  <!-- Modal do Trailer Holográfico -->
+  <div class="trailer-modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-hologram"></div>
+      <button class="modal-close"><i class="fas fa-times"></i></button>
+      <div class="video-container">
+        <video id="heroTrailer" controls>
+          <source src="video-heroi/trailer-heroi.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo HTML5.
+        </video>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-action">
+          <i class="fas fa-share-alt"></i> Compartilhar
+        </button>
+        <button class="modal-action">
+          <i class="fas fa-download"></i> Download
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seção de Título com Efeito de Constelação -->
+  <section class="title-section">
+    <div class="constellation">
+      <div class="star" style="top: 15%; left: 20%;"></div>
+      <div class="star" style="top: 25%; left: 70%;"></div>
+      <div class="star" style="top: 60%; left: 30%;"></div>
+      <div class="star" style="top: 80%; left: 80%;"></div>
+      <div class="star" style="top: 40%; left: 50%;"></div>
+      <div class="connecting-line" style="width: 30%; top: 20%; left: 20%; transform: rotate(45deg);"></div>
+      <div class="connecting-line" style="width: 25%; top: 65%; left: 30%; transform: rotate(-20deg);"></div>
+    </div>
+    <div class="title-container" data-aos="zoom-in">
+      <div class="title-badge">
+        <div class="badge-ornament"></div>
+        <h1 class="title-shining">A ERA DO PROTETOR</h1>
+        <div class="badge-ornament"></div>
+      </div>
+      <div class="title-divider">
+        <div class="divider-orb"></div>
+      </div>
+      <p class="title-description">Quando o mundo mais precisou, as estrelas enviaram seu campeão</p>
+    </div>
+  </section>
+
+  <!-- Seção Sobre com Efeito de Galáxia -->
+<section id="about" class="about-section">
+  <div class="galaxy-effect">
+    <div class="galaxy-center"></div>
+    <div class="galaxy-arms">
+      <div class="arm"></div>
+      <div class="arm"></div>
+      <div class="arm"></div>
+      <div class="arm"></div>
+    </div>
+    <div class="galaxy-stars"></div>
+  </div>
+  
+  <div class="section-header" data-aos="fade-up">
+    <h2>A Missão Sagrada</h2>
+    <div class="section-divider"></div>
+  </div>
+  
+  <div class="about-container">
+    <div class="about-content" data-aos="fade-right">
+      <div class="cosmic-badge">
+        <div class="badge-orb"></div>
+        <h3>Origem Herói</h3>
+      </div>
+      <p>O Guardião Celestial foi escolhido pelas estrelas para proteger a luz contra as forças das trevas. Sua jornada começou quando um fragmento de estrela colidiu com a Terra, concedendo-lhe poderes além da compreensão humana.</p>
+      <p>Nascido como Elias Orion, um astrofísico comum, sua vida mudou para sempre quando descobriu que era o último de uma linhagem de protetores cósmicos destinados a manter o equilíbrio entre luz e escuridão.</p>
+      
+      <div class="mission-map">
+        <div class="map-point" style="top: 30%; left: 25%;" data-location="Nebulosa Orion">
+          <div class="point-pulse"></div>
+          <div class="point-tooltip">Nebulosa Orion - Local de Origem</div>
+        </div>
+        <div class="map-point" style="top: 60%; left: 70%;" data-location="Terra">
+          <div class="point-pulse"></div>
+          <div class="point-tooltip">Terra - Campo de Batalha</div>
+        </div>
+        <div class="map-connection"></div>
+      </div>
+    </div>
+    
+    <div class="about-image" data-aos="fade-left">
+      <img src="img-heroi/orion-foto.png" alt="Orion Constelação" class="cosmic-image">
+      <div class="image-glow"></div>
+    </div>
+  </div>
+  
+  <div class="world-stats">
+    <div class="stat-item" data-aos="zoom-in">
+      <div class="stat-icon"><i class="fas fa-star"></i></div>
+      <h3 class="stat-number" data-count="42">0</h3>
+      <p>Sistemas Protegidos</p>
+    </div>
+    <div class="stat-item" data-aos="zoom-in" data-aos-delay="100">
+      <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+      <h3 class="stat-number" data-count="17">0</h3>
+      <p>Batalhas Vencidas</p>
+    </div>
+    <div class="stat-item" data-aos="zoom-in" data-aos-delay="200">
+      <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+      <h3 class="stat-number" data-count="89">0</h3>
+      <p>Vidas Salvas</p>
+    </div>
+  </div>
+</section>
+ 
+
+  <!-- Seção do Personagem com Modelo 3D -->
+<section id="character" class="character-section">
+  <div class="section-header" data-aos="fade-up">
+    <h2>O Herói Celestial</h2>
+    <div class="section-divider"></div>
+  </div>
+  
+  <div class="character-container">
+    <div class="character-model" data-aos="fade-right">
+      <div class="model-container">
+        <img src="img-heroi/orion-3d.png" alt="Modelo 3D do Guardião Celestial" class="model-3d">
+        <div class="model-lights">
+          <div class="light-core"></div>
+          <div class="light-aura"></div>
+        </div>
+      </div>
+      <div class="model-controls">
+        <button class="control-button rotate-x"><i class="fas fa-arrows-alt-v"></i></button>
+        <button class="control-button rotate-y"><i class="fas fa-arrows-alt-h"></i></button>
+        <button class="control-button zoom-in"><i class="fas fa-search-plus"></i></button>
+        <button class="control-button zoom-out"><i class="fas fa-search-minus"></i></button>
+      </div>
+    </div>
+    
+    <div class="character-description" data-aos="fade-left">
+      <div class="character-tabs">
+        <button class="tab-button active" data-tab="origins">Origens</button>
+        <button class="tab-button" data-tab="abilities">Habilidades</button>
+        <button class="tab-button" data-tab="equipment">Equipamento</button>
+      </div>
+      
+      <div class="tab-content active" id="origins">
+        <h3>Elias Orion: O Escolhido</h3>
+        <p>Antes de se tornar o Guardião Celestial, Elias era um astrofísico brilhante que estudava anomalias cósmicas. Sua vida mudou para sempre quando descobriu que era o último descendente de uma antiga linhagem de protetores estelares.</p>
+        
+        <div class="origin-timeline">
+          <div class="timeline-event">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <h4>1989 - Nascimento Sob a Constelação de Orion</h4>
+              <p>Elias nasceu durante um raro alinhamento estelar que marcou seu destino.</p>
+            </div>
+          </div>
+          <div class="timeline-event">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <h4>2012 - Contato com o Fragmento Estelar</h4>
+              <p>Durante uma pesquisa, Elias foi exposto a um fragmento da estrela Orionis, despertando seus poderes.</p>
+            </div>
+          </div>
+          <div class="timeline-event">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <h4>2015 - Primeira Transformação</h4>
+              <p>Em um momento de perigo extremo, Elias se transformou completamente no Guardião Celestial pela primeira vez.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="abilities">
+        <h3>Dons Celestiais</h3>
+        <p>O Guardião Celestial possui habilidades concedidas diretamente pelas estrelas, canalizando a energia cósmica para proteger o universo.</p>
+        <ul class="abilities-list">
+          <li><i class="fas fa-star"></i> Voo Estelar - Capacidade de voar em velocidades superluminais</li>
+          <li><i class="fas fa-bolt"></i> Raios Cósmicos - Projéteis de energia pura das estrelas</li>
+          <li><i class="fas fa-shield-alt"></i> Campo de Força - Barreira impenetrável de energia cósmica</li>
+          <li><i class="fas fa-eye"></i> Visão Cósmica - Pode ver através do espectro eletromagnético</li>
+        </ul>
+      </div>
+      
+      <div class="tab-content" id="equipment">
+        <h3>Tecnologia Estelar</h3>
+        <p>O Guardião Celestial utiliza equipamentos forjados com tecnologia alienígena avançada e materiais cósmicos.</p>
+        
+        <div class="equipment-grid">
+          <div class="equipment-item">
+            <div class="equipment-icon"><i class="fas fa-ring"></i></div>
+            <h4>Anel de Orion</h4>
+            <p>Fonte primária de poder, canaliza energia diretamente da constelação de Orion.</p>
+          </div>
+          <div class="equipment-item">
+            <div class="equipment-icon"><i class="fas fa-vest"></i></div>
+            <h4>Armadura Estelar</h4>
+            <p>Feita de material cósmico auto-regenerativo, capaz de suportar temperaturas extremas.</p>
+          </div>
+          <div class="equipment-item">
+            <div class="equipment-icon"><i class="fas fa-shoe-prints"></i></div>
+            <h4>Botas de Gravidade</h4>
+            <p>Permitem controle total sobre campos gravitacionais e voo estável.</p>
+          </div>
+          <div class="equipment-item">
+            <div class="equipment-icon"><i class="fas fa-mask"></i></div>
+            <h4>Visor Cósmico</h4>
+            <p>Fornece dados em tempo real e visão através de múltiplos espectros.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+  
+
+  <!-- Seção de Poderes com Visualização 3D -->
+<section id="powers" class="powers-section">
+  <div class="section-header" data-aos="fade-up">
+    <h2>Poderes Cósmicos</h2>
+    <div class="section-divider"></div>
+  </div>
+  
+  <div class="powers-container">
+    <div class="power-visualization" data-aos="fade-right">
+      <div class="power-orb">
+        <div class="orb-core"></div>
+        <div class="orb-rings">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+        </div>
+        <div class="orb-particles"></div>
+      </div>
+      
+      <div class="power-options">
+        <button class="power-option active" data-power="energy">
+          <i class="fas fa-bolt"></i>
+          <span>Raio de Energia</span>
+        </button>
+        <button class="power-option" data-power="flight">
+          <i class="fas fa-feather-alt"></i>
+          <span>Voo Estelar</span>
+        </button>
+        <button class="power-option" data-power="shield">
+          <i class="fas fa-shield-alt"></i>
+          <span>Campo de Força</span>
+        </button>
+        <button class="power-option" data-power="vision">
+          <i class="fas fa-eye"></i>
+          <span>Visão Cósmica</span>
+        </button>
+      </div>
+    </div>
+    
+    <div class="power-details" data-aos="fade-left">
+      <div class="power-meter active" data-power="energy">
+        <h3>Raio de Energia</h3>
+        <p>Projéteis de energia pura canalizados diretamente das estrelas. Capaz de vaporizar matéria e repelir ataques das trevas.</p>
+        
+        <div class="power-stats">
+          <div class="stat-item">
+            <span>Intensidade</span>
+            <div class="power-bar">
+              <div class="power-fill" data-level="95"></div>
+              <span class="power-level">95%</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span>Precisão</span>
+            <div class="power-bar">
+              <div class="power-fill" data-level="88"></div>
+              <span class="power-level">88%</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span>Alcance</span>
+            <div class="power-bar">
+              <div class="power-fill" data-level="75"></div>
+              <span class="power-level">75%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="power-meter" data-power="flight">
+        <h3>Voo Estelar</h3>
+        <p>Capacidade de manipular campos gravitacionais para voar em velocidades que desafiam as leis da física conhecidas.</p>
+        
+        <div class="power-stats">
+          <div class="stat-item">
+            <span>Velocidade</span>
+            <div class="power-bar">
+              <div class="power-fill" data-level="99"></div>
+              <span class="power-level">99%</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span>Controle</span>
+            <div class="power-bar">
+              <div class="power-fill" data-level="85"></div>
+              <span class="power-level">85%</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span>Resistência</span>
+            <div class="power-bar">
+              <div class="power-fill" data-level="78"></div>
+              <span class="power-level">78%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="power-meter" data-power="shield">
+        <h3>Campo de Força</h3>
+        <p>Barreira impenetrável de energia cósmica que pode repelir até os ataques mais poderosos das trevas.</p>
+        
+        <div class="power-stats">
+          <div class="stat-item">
+            <span>Força</span>
+            <div class="power-bar">
+              <div class="power-fill" data-level="92"></div>
+              <span class="power-level">92%</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span>Duração</span>
+            <div class="power-bar">
+              <div class="power-fill" data-level="80"></div>
+              <span class="power-level">80%</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span>Área</span>
+            <div class="power-bar">
+              <div class="power-fill" data-level="65"></div>
+              <span class="power-level">65%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="power-meter" data-power="vision">
+        <h3>Visão Cósmica</h3>
+        <p>Capacidade de ver através do espectro eletromagnético completo, incluindo raios-X, infravermelho e ultravioleta.</p>
+        
+        <div class="power-stats">
+          <div class="stat-item">
+            <span>Alcance</span>
+            <div class="power-bar">
+              <div class="power-fill" data-level="90"></div>
+              <span class="power-level">90%</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span>Precisão</span>
+            <div class="power-bar">
+              <div class="power-fill" data-level="95"></div>
+              <span class="power-level">95%</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span>Resolução</span>
+            <div class="power-bar">
+              <div class="power-fill" data-level="88"></div>
+              <span class="power-level">88%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="power-quote" data-aos="fade-up">
+    <blockquote>
+      "Com grandes poderes vêm grandes responsabilidades cósmicas. Cada estrela que brilha no céu é um lembrete do meu juramento."
+      <cite>- Guardião Celestial</cite>
+    </blockquote>
+  </div>
+</section>
+  
+
+  <!-- Seção de Galeria Interativa -->
+  <section id="gallery" class="gallery-section">
+    <div class="section-header" data-aos="fade-up">
+      <h2>A Lenda</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="gallery-container">
+      <div class="gallery-viewport">
+        <div class="gallery-slider">
+          <div class="gallery-track">
+            <div class="gallery-slide" data-aos="zoom-in">
+              <img src="img-heroi/quadrinhos4.jpg" alt="Guardião Celestial - O Chamado" class="gallery-img">
+              <div class="slide-caption">
+                <h3>O Chamado</h3>
+                <p>O momento em que Elias recebe o chamado das estrelas</p>
+                <button class="slide-button">Ver Detalhes</button>
+              </div>
+              <div class="slide-overlay"></div>
+            </div>
+            <div class="gallery-slide" data-aos="zoom-in" data-aos-delay="100">
+              <img src="img-heroi/quadrinhos5.jpg" alt="Guardião Celestial - O Voo" class="gallery-img">
+              <div class="slide-caption">
+                <h3>O Primeiro Voo</h3>
+                <p>Descobrindo o poder do voo celestial</p>
+                <button class="slide-button">Ver Detalhes</button>
+              </div>
+              <div class="slide-overlay"></div>
+            </div>
+            <div class="gallery-slide" data-aos="zoom-in" data-aos-delay="200">
+              <img src="img-heroi/quadrinhos6.jpg" alt="Guardião Celestial - O Confronto" class="gallery-img">
+              <div class="slide-caption">
+                <h3>O Confronto Final</h3>
+                <p>A batalha que decidiu o destino do mundo</p>
+                <button class="slide-button">Ver Detalhes</button>
+              </div>
+              <div class="slide-overlay"></div>
+            </div>
+            <div class="gallery-slide" data-aos="zoom-in" data-aos-delay="300">
+              <img src="img-heroi/orion-coroado.jpg" alt="Guardião Celestial - A Ascensão" class="gallery-img">
+              <div class="slide-caption">
+                <h3>A Ascensão</h3>
+                <p>Tornando-se o Guardião Celestial</p>
+                <button class="slide-button">Ver Detalhes</button>
+              </div>
+              <div class="slide-overlay"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-controls">
+        <button class="gallery-prev"><i class="fas fa-chevron-left"></i></button>
+        <div class="gallery-dots"></div>
+        <button class="gallery-next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de Citação com Efeito de Voz -->
+  <section class="quote-section">
+    <div class="quote-container" data-aos="fade-up">
+      <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+      <div class="quote-audio">
+        <button class="audio-button">
+          <i class="fas fa-play"></i>
+        </button>
+        <div class="audio-wave">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+      <blockquote class="quote-text">
+        "Quando a escuridão parecer invencível, quando todos perderem a esperança, lembre-se - a luz sempre encontrará um caminho. Eu sou a prova disso."
+      </blockquote>
+      <cite class="quote-author">- Orion, Guardião Celestial</cite>
+      <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+    </div>
+  </section>
+
+  <!-- Seção de Newsletter com Efeito de Holograma -->
+  <section class="newsletter-section">
+    <div class="newsletter-hologram"></div>
+    <div class="newsletter-container" data-aos="fade-up">
+      <div class="newsletter-text">
+        <h3>Junte-se à Luz</h3>
+        <p>Receba atualizações exclusivas sobre o Guardião Celestial e seja notificado sobre novos conteúdos.</p>
+        <div class="newsletter-benefits">
+          <div class="benefit-item">
+            <i class="fas fa-gift"></i>
+            <span>Conteúdo exclusivo</span>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-earlybirds"></i>
+            <span>Acesso antecipado</span>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-star"></i>
+            <span>Presentes especiais</span>
+          </div>
+        </div>
+      </div>
+      <form class="newsletter-form">
+        <div class="form-group">
+          <div class="input-field">
+            <input type="email" placeholder="Seu melhor e-mail" required>
+            <i class="fas fa-envelope"></i>
+          </div>
+          <button type="submit">
+            <span class="btn-shine"></span>
+            <span class="btn-text">Assinar</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+        <div class="form-agree">
+          <label class="checkbox-container">
+            <input type="checkbox" required>
+            <span class="checkmark"></span>
+            <span>Concordo em receber comunicações</span>
+          </label>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Rodapé com Efeito de Energia -->
+  <footer>
+    <div class="footer-energy"></div>
+    <div class="footer-content">
+      <div class="footer-main">
+        <div class="footer-about">
+          <div class="footer-logo">
+            <div class="logo-orb"></div>
+            <span>GUARDIÃO CELESTIAL</span>
+          </div>
+          <p>O protetor da luz contra as trevas. Uma criação de Inabalável Studios.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+              <span class="social-tooltip">Instagram</span>
+            </a>
+            <a href="#" aria-label="YouTube">
+              <i class="fab fa-youtube"></i>
+              <span class="social-tooltip">YouTube</span>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <i class="fab fa-twitter"></i>
+              <span class="social-tooltip">Twitter</span>
+            </a>
+            <a href="#" aria-label="Discord">
+              <i class="fab fa-discord"></i>
+              <span class="social-tooltip">Discord</span>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="links-column">
+            <h4>Explorar</h4>
+            <ul>
+              <li><a href="#about"><span class="link-underline"></span>A Missão</a></li>
+              <li><a href="#character"><span class="link-underline"></span>O Herói</a></li>
+              <li><a href="#powers"><span class="link-underline"></span>Poderes</a></li>
+              <li><a href="#gallery"><span class="link-underline"></span>Galeria</a></li>
+            </ul>
+          </div>
+          <div class="links-column">
+            <h4>Recursos</h4>
+            <ul>
+              <li><a href="#"><span class="link-underline"></span>Wallpapers</a></li>
+              <li><a href="#"><span class="link-underline"></span>Trilha Sonora</a></li>
+              <li><a href="#"><span class="link-underline"></span>Quadrinhos</a></li>
+              <li><a href="#"><span class="link-underline"></span>Cosplay Guide</a></li>
+            </ul>
+          </div>
+          <div class="links-column">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#"><span class="link-underline"></span>Termos de Uso</a></li>
+              <li><a href="#"><span class="link-underline"></span>Política de Privacidade</a></li>
+              <li><a href="#"><span class="link-underline"></span>Cookies</a></li>
+              <li><a href="#"><span class="link-underline"></span>DMCA</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Inabalável Studios. Todos os direitos reservados.</p>
+        <div class="footer-credits">
+          <span>Desenvolvido com <i class="fas fa-heart"></i> e luz estelar</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="switch-character">
+      <a href="vilao.html" class="switch-btn">
+        <span>Ir para a Escuridão</span>
+        <i class="fas fa-moon"></i>
+        <div class="switch-glow"></div>
+      </a>
+    </div>
+  </footer>
+
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="heroi.js"></script>
+</body>
+</html>
